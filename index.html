@@ -19,99 +19,31 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <style>
-        body, html { 
-            margin: 0; 
-            padding: 0; 
-            width: 100%; 
-            height: 100%; 
-            overflow: hidden; 
-            background-color: #eef2f3;
-            font-family: 'Poppins', sans-serif; 
-        }
-        
-        #installContainer {
-            background: linear-gradient(135deg, #eef2f3 0%, #dbe6f6 100%); 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            min-height: 100vh; 
-            text-align: center;
-            padding: 20px;
-            width: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 10;
-        }
-
-        #appFrame {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: none; 
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 5;
-        }
-
-        .install-card { 
-            width: 100%; 
-            max-width: 400px; 
-            padding: 40px 30px; 
-            border-radius: 20px; 
-            box-shadow: 0 15px 35px rgba(13, 71, 161, 0.2); 
-            background-color: #ffffff; 
-            animation: fadeIn 0.8s ease-in-out; 
-        }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #eef2f3; font-family: 'Poppins', sans-serif; }
+        #installContainer { background: linear-gradient(135deg, #eef2f3 0%, #dbe6f6 100%); display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 20px; width: 100%; position: absolute; top: 0; left: 0; z-index: 10; }
+        #appFrame { width: 100%; height: 100%; border: none; display: none; position: absolute; top: 0; left: 0; z-index: 5; }
+        .install-card { width: 100%; max-width: 400px; padding: 40px 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(13, 71, 161, 0.2); background-color: #ffffff; animation: fadeIn 0.8s ease-in-out; }
         .logo-img { width: 100px; height: auto; margin-bottom: 20px; }
         .title { color: #0d47a1; font-weight: 700; font-size: 1.6rem; margin-bottom: 10px; }
         .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 30px; line-height: 1.5; }
-        .btn-install { 
-            background-color: #0d47a1; 
-            color: white;
-            border: none; 
-            padding: 15px; 
-            font-size: 1.1rem;
-            font-weight: 600; 
-            border-radius: 12px; 
-            width: 100%;
-            transition: all 0.3s ease; 
-            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
-            display: none; 
-        }
+        .btn-install { background-color: #0d47a1; color: white; border: none; padding: 15px; font-size: 1.1rem; font-weight: 600; border-radius: 12px; width: 100%; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3); display: none; }
         .btn-install:active { transform: scale(0.96); }
         .loading-text { color: #888; font-size: 0.9rem; font-style: italic; }
-        .ios-guide {
-            display: none;
-            background-color: #f8f9fa;
-            border: 2px dashed #0d47a1;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: left;
-            font-size: 0.9rem;
-            color: #333;
-        }
+        .ios-guide { display: none; background-color: #f8f9fa; border: 2px dashed #0d47a1; padding: 15px; border-radius: 12px; text-align: left; font-size: 0.9rem; color: #333; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
-    <!-- Ganti src ini dengan URL EXECUTABLE Google Apps Script yang benar -->
-    <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbzYORSgUx6SXkUeF3XIoaHGCm7c9y09NitXo5QhZc_W9N6Uc_juee33NpWeYmNoUan8/exec?source=pwa" allow="geolocation"></iframe>
+    <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbzYORSgUx6SXkUeF3XIoaHGCm7c9y09NitXo5QhZc_W9N6Uc_juee33NpWeYmNoUan8/exec?source=pwa" allow="geolocation; camera"></iframe>
 
     <div id="installContainer">
         <div class="install-card">
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Logo_Badan_POM.png" alt="Logo" class="logo-img">
             <h2 class="title">Pasang Aplikasi</h2>
             <p class="subtitle" id="mainSubtitle">Instal aplikasi Presensi Magang & PKL Balai BPOM di layar utama HP Anda agar lebih cepat diakses.</p>
-            
             <p id="loadingMsg" class="loading-text"><span class="spinner-border spinner-border-sm me-2"></span> Menyiapkan instalasi...</p>
-
-            <button id="pwaInstallBtn" class="btn-install">
-                <i class="bi bi-download me-2"></i> Instal Sekarang
-            </button>
-
+            <button id="pwaInstallBtn" class="btn-install"><i class="bi bi-download me-2"></i> Instal Sekarang</button>
             <div id="iosGuide" class="ios-guide mt-3">
                 <p class="mb-2 fw-bold text-primary"><i class="bi bi-apple me-1"></i> Pengguna iPhone/iPad:</p>
                 1. Ketuk ikon <b>Bagikan</b> <i class="bi bi-share"></i> di bawah layar.<br>
@@ -123,13 +55,10 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(() => console.log('ServiceWorker siap.'))
-                    .catch(err => console.error('ServiceWorker error:', err));
+                navigator.serviceWorker.register('sw.js').catch(err => console.error('SW error:', err));
             });
         }
 
-        // TANGKAP NAVIGASI DARI DALAM IFRAME AGAR TETAP FULL SCREEN DAN TANGKAP PERINTAH EXIT
         window.addEventListener('message', (event) => {
             if (event.data && event.data.action === 'redirect') {
                 let targetUrl = event.data.url;
@@ -137,9 +66,8 @@
                     targetUrl += (targetUrl.indexOf('?') !== -1 ? '&' : '?') + 'source=pwa';
                 }
                 document.getElementById('appFrame').src = targetUrl;
-            } 
-            else if (event.data && event.data.action === 'exit') {
-                window.close(); 
+            } else if (event.data && event.data.action === 'exit') {
+                window.close();
             }
         });
 
@@ -168,13 +96,12 @@
                     e.preventDefault();
                     deferredPrompt = e;
                     loadingMsg.style.display = 'none';
-                    installBtn.style.display = 'block'; 
+                    installBtn.style.display = 'block';
                 });
-
                 setTimeout(() => {
-                    if(!deferredPrompt && !isIOS) {
+                    if (!deferredPrompt && !isIOS) {
                         loadingMsg.style.display = 'none';
-                        installBtn.style.display = 'block'; 
+                        installBtn.style.display = 'block';
                     }
                 }, 3000);
             }
@@ -192,11 +119,8 @@
             } else {
                 Swal.fire({
                     title: 'Cara Instal Manual',
-                    html: 'Browser ini memblokir pop-up instalasi otomatis. Untuk menginstal:<br><br>' +
-                          '1. Ketuk ikon <b>Titik Tiga</b> <i class="bi bi-three-dots-vertical"></i> di pojok kanan atas.<br>' +
-                          '2. Pilih menu <b>"Tambahkan ke Layar Utama"</b> atau <b>"Instal Aplikasi"</b>.',
-                    icon: 'info',
-                    confirmButtonColor: '#0d47a1'
+                    html: '1. Ketuk ikon <b>Titik Tiga</b> di pojok kanan atas.<br>2. Pilih <b>"Tambahkan ke Layar Utama"</b> atau <b>"Instal Aplikasi"</b>.',
+                    icon: 'info', confirmButtonColor: '#0d47a1'
                 });
             }
         });
